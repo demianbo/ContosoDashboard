@@ -1,8 +1,8 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version Change: [template/unversioned] → 1.0.0
-Bump Type: MINOR — Initial constitution authored from blank template (new principles + all sections added)
+Version Change: 1.0.0 → 1.0.1
+Bump Type: PATCH — Corrected framework and EF Core version numbers to match actual project target (net10.0 / EF Core 10)
 
 Modified Principles: None (initial authoring)
 Added Sections:
@@ -94,9 +94,9 @@ enforcement of the process is itself a project requirement, not optional practic
 The following choices are fixed for all ContosoDashboard features. Deviations require a
 constitution amendment.
 
-- **Framework**: ASP.NET Core 8.0, Blazor Server
+- **Framework**: ASP.NET Core 10.0, Blazor Server
 - **Language**: C# with `<Nullable>enable</Nullable>` and implicit usings enabled
-- **Database**: SQL Server LocalDB (development); Entity Framework Core 8 via
+- **Database**: SQL Server LocalDB (development); Entity Framework Core 10 via
   `ApplicationDbContext`; `EnsureCreated()` for training, EF migrations for production
 - **Authentication**: Cookie-based mock auth (training); production path is Microsoft Entra ID
   via `Microsoft.Identity.Web`
@@ -132,4 +132,4 @@ version in the commit message.
 per-feature compliance gate. Reviewers MUST confirm all five principles are addressed before
 a plan is approved.
 
-**Version**: 1.0.0 | **Ratified**: 2026-04-15 | **Last Amended**: 2026-04-15
+**Version**: 1.0.1 | **Ratified**: 2026-04-15 | **Last Amended**: 2026-04-16

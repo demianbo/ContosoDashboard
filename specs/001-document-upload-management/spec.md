@@ -5,7 +5,7 @@
 **Status**: Draft  
 **Input**: StakeholderDocs/document-upload-and-management-feature.md
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Upload Documents (Priority: P1)
 
@@ -54,29 +54,31 @@ As a document owner, I want to share documents with team members so that they ca
 
 ### Edge Cases
 
-- What happens when file upload is interrupted? (partial upload)
+- **File upload interruption**: Failed or interrupted uploads discard partial data. User must restart the full upload.
 - How does system handle duplicate file names?
 - What if user tries to upload to a project they don't have access to?
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
 - **FR-001**: System MUST allow users to select and upload files up to 25MB in supported formats (PDF, Office docs, text, images).
-- **FR-002**: System MUST require document title and category when uploading.
+- **FR-002**: System MUST require document title and category when uploading. Categories are predefined system values (e.g., Contract, Report, Invoice, Other). Users may add custom tags for additional organization.
 - **FR-003**: System MUST store documents securely outside wwwroot with unique paths.
 - **FR-004**: System MUST provide My Documents view with sorting and filtering.
-- **FR-005**: System MUST allow document download and preview for accessible files.
+- **FR-005**: System MUST allow document download for all accessible files. Inline preview supported for PDF and images (JPG, PNG); other formats available for download only.
 - **FR-006**: System MUST allow document owners to edit metadata and delete documents.
-- **FR-007**: System MUST support sharing documents with notifications.
+- **FR-007**: System MUST support sharing documents with notifications. Documents are private by default (owner-only). Owners can explicitly share with view-only or edit permissions.
 - **FR-008**: System MUST integrate documents with projects and tasks.
 - **FR-009**: System MUST log document activities for audit.
+- **FR-010**: System MUST enforce permission-based access control; users can only view/download documents they own or have been explicitly granted access to (view-only or edit).
+- **FR-011**: System MUST handle upload failures gracefully; if upload fails or is interrupted, partial data is discarded and user is prompted to retry (full upload restart).
 
-### Key Entities *(include if feature involves data)*
+### Key Entities _(include if feature involves data)_
 
-- **Document**: Represents an uploaded file, with attributes: title, description, category, projectId, tags, uploadDate, uploaderId, fileSize, fileType, filePath.
+- **Document**: A Document is an uploaded file with a title, description, upload date, and a category (Contract, Report, Invoice, Other). Users can add custom tags. Documents support inline preview for PDFs and images; other formats are download-only. Documents can be shared with other users at configurable permission levels, and are private by default.
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 
@@ -87,6 +89,8 @@ As a document owner, I want to share documents with team members so that they ca
 
 ## Assumptions
 
-- Local filesystem storage is used for training purposes.
-- Future migration to cloud storage via IFileStorageService interface.
-- Existing authentication and authorization systems are used.
+- **Storage Strategy**: Access to documents is restricted based on user identity and permission levels.
+
+## Clarifications
+
+### Session 2026-04-20
